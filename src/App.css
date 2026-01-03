@@ -1,0 +1,237 @@
+/* --- GLOBAL SETTINGS --- */
+body {
+  margin: 0;
+  padding: 0;
+  /* 1. Global Background: The Deep Space color */
+  background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Ensure the app content sits ON TOP of the canvas */
+.app-content {
+  position: relative;
+  z-index: 1; 
+}
+
+/* --- LANDING PAGE STYLES --- */
+.landing-container {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* 2. Transparent so we see the stars */
+  background-color: transparent; 
+  color: #00f3ff;
+  font-family: 'Courier New', Courier, monospace;
+  position: relative;
+}
+
+.grid-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* 3. Grid stays, but it's see-through */
+  background-image: 
+    linear-gradient(rgba(0, 243, 255, 0.1) 1px, transparent 1px), 
+    linear-gradient(90deg, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+  background-size: 30px 30px;
+  z-index: 0;
+  opacity: 0.3;
+}
+
+.hero-content {
+  z-index: 1;
+  text-align: center;
+  width: 100vw;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ... (Keep your Typography & Button styles exactly as they were) ... */
+.cyber-title { font-size: 4rem; margin: 0; text-shadow: 4px 4px 0px #ff00ff; letter-spacing: 5px; word-wrap: break-word; }
+.cyber-subtitle { font-size: 1.2rem; color: #ff00ff; margin-bottom: 40px; letter-spacing: 2px; }
+.cyber-description { font-size: 1.1rem; line-height: 1.6; color: #e0e0e0; margin-bottom: 30px; border-left: 3px solid #00f3ff; padding-left: 20px; text-align: left; margin-left: auto; margin-right: auto; width: fit-content; max-width: 80%; }
+.feature-list { list-style: none; padding: 0; display: flex; justify-content: center; gap: 20px; margin-bottom: 50px; flex-wrap: wrap; }
+.feature-item { border: 1px solid #333; padding: 10px 20px; background: rgba(0,0,0,0.8); border-radius: 4px; color: #fff; }
+.cyber-button { padding: 20px 40px; font-size: 1.2rem; background: transparent; color: #00f3ff; border: 2px solid #00f3ff; cursor: pointer; text-transform: uppercase; font-weight: bold; letter-spacing: 2px; transition: all 0.3s ease; box-shadow: 0 0 10px #00f3ff; font-family: 'Courier New', monospace; }
+.cyber-button:hover { box-shadow: 0 0 30px #00f3ff; transform: scale(1.05); }
+
+
+/* --- DASHBOARD STYLES --- */
+.dashboard-container {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 4. Transparent so we see the stars */
+  background: transparent; 
+  font-family: 'Courier New', monospace;
+  color: white;
+}
+
+.card {
+  /* 5. The card stays semi-opaque so text is readable */
+  background: rgba(10, 10, 10, 0.85); 
+  backdrop-filter: blur(5px); /* Adds a cool blur to the meteors behind it */
+  border: 1px solid #00f3ff;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+  padding: 40px;
+  width: 450px;
+  max-width: 90vw;
+  text-align: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* ... (Keep Card Internals exactly as they were) ... */
+.card-title { color: #00f3ff; text-transform: uppercase; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 5px; }
+.badge { font-size: 12px; color: #888; font-family: monospace; margin-bottom: 20px; word-break: break-all; }
+.stats-container { display: flex; justify-content: space-between; margin-bottom: 20px; gap: 15px; }
+.stat-box { background: #111; border: 1px solid #333; padding: 15px; width: 48%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
+.stat-label { margin: 0 0 10px 0; font-size: 10px; color: #ff00ff; letter-spacing: 1px; text-transform: uppercase; text-align: left; }
+.stat-content { display: flex; flex-direction: column; alignItems: flex-end; width: 100%; }
+.stat-number { color: #fff; font-size: 1.2rem; font-weight: bold; word-break: break-all; line-height: 1.2; text-align: center; width: 100%; }
+.stat-unit { color: #00f3ff; text-align: right; font-size: 0.8rem; margin-top: 5px; font-weight: normal; }
+.progress-container { width: 100%; height: 15px; background: #111; border: 1px solid #333; margin-bottom: 10px; }
+.progress-bar { height: 100%; background: linear-gradient(90deg, #ff00ff, #00f3ff); transition: width 0.5s ease; }
+.progress-text { font-size: 12px; color: #666; margin-bottom: 30px; text-align: right; }
+.donate-button { width: 100%; padding: 15px; font-size: 16px; background: #00f3ff; color: #000; border: none; font-weight: bold; cursor: pointer; box-shadow: 0 0 15px rgba(0, 243, 255, 0.5); transition: transform 0.2s; }
+.donate-button:hover { transform: scale(1.02); }
+.manager-zone { margin-top: 30px; border-top: 1px dashed #ff0000; padding-top: 15px; }
+.manager-title { color: #ff0000; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
+.withdraw-button { width: 100%; padding: 12px; font-size: 14px; background: transparent; color: #ff0000; border: 1px solid #ff0000; cursor: pointer; text-transform: uppercase; }
+.withdraw-button:hover { background: rgba(255, 0, 0, 0.1); }
+
+
+/* --- LOADING STATE --- */
+.loader-container {
+  height: 100vh;
+  width: 100vw;
+  /* 6. IMPORTANT: Transparent background for loading screen */
+  background: transparent; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2; /* Sits on top */
+}
+
+.loader {
+  color: #00f3ff;
+  font-family: 'Courier New', monospace;
+  font-size: 20px;
+  animation: pulse 1s infinite;
+  background: rgba(0,0,0,0.7); /* Small box for text readability */
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #333;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+@media (max-width: 600px) {
+  .cyber-title { font-size: 2.5rem; }
+  .stat-box { width: 100%; margin-bottom: 10px; }
+  .stats-container { flex-wrap: wrap; }
+}
+
+/* --- CYBERPUNK MODAL (POPUP) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85); /* Darken the background */
+  backdrop-filter: blur(5px);       /* Blur the background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Sit on top of EVERYTHING */
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-box {
+  background: #000;
+  border: 2px solid #00f3ff;
+  box-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+  padding: 40px;
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.3s ease;
+}
+
+/* scanline effect inside the modal */
+.modal-box::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+.modal-title {
+  color: #00f3ff;
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0px #ff00ff;
+}
+
+.modal-message {
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 30px;
+  line-height: 1.5;
+  font-family: 'Courier New', monospace;
+}
+
+.modal-button {
+  background: transparent;
+  color: #00f3ff;
+  border: 1px solid #00f3ff;
+  padding: 10px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  font-family: 'Courier New', monospace;
+}
+
+.modal-button:hover {
+  background: #00f3ff;
+  color: #000;
+  box-shadow: 0 0 15px #00f3ff;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
